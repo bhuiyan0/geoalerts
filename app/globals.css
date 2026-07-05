@@ -91,6 +91,56 @@
 .mapboxgl-ctrl-attrib {
   opacity: 0.5;
 }
+
+/* Stack mapbox-gl-draw's control group (when placed in the top-right of a
+   MapLibre map) just below the navigation control so the two toolbars
+   don't visually collide. MapLibre's default would float it on the same
+   row. */
+.maplibregl-ctrl-top-right .mapboxgl-ctrl {
+  float: right;
+  clear: both;
+  margin: 10px 10px 0 0;
+}
+
+/* Make mapbox-gl-draw's control group (used inside a MapLibre map) look and
+   stack like MapLibre's own zoom control, instead of its unstyled default. */
+.mapboxgl-ctrl-group {
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px rgb(0 0 0 / 0.1);
+}
+/* The draw plugin renders buttons without setting cursor itself, and the
+   upstream maplibre-gl stylesheet only targets canvas cursors. Pin the
+   cursor explicitly with !important so it cannot be silently overridden
+   by the canvas cursor rules maplibre emits for drawing modes. The hover
+   rule gives a VISIBLE cursor change so the buttons feel interactive. */
+.mapboxgl-ctrl-group button.mapbox-gl-draw_ctrl-draw-btn {
+  width: 29px;
+  height: 29px;
+  border: 0;
+  background-color: transparent;
+  cursor: pointer !important;
+}
+.mapboxgl-ctrl-group button.mapbox-gl-draw_ctrl-draw-btn:hover {
+  cursor: pointer !important;
+  background-color: hsl(var(--accent));
+}
+.mapboxgl-ctrl-group button.mapbox-gl-draw_ctrl-draw-btn.mapbox-gl-draw_polygon:hover {
+  /* The polygon button enters draw mode — preview the crosshair that the
+     canvas itself uses while drawing, so the cursor change is visible. */
+  cursor: crosshair !important;
+}
+.mapboxgl-ctrl-group button.mapbox-gl-draw_ctrl-draw-btn:disabled,
+.mapboxgl-ctrl-group button.mapbox-gl-draw_ctrl-draw-btn[aria-disabled="true"] {
+  cursor: not-allowed !important;
+}
+.mapboxgl-ctrl-group button.mapbox-gl-draw_ctrl-draw-btn + button.mapbox-gl-draw_ctrl-draw-btn {
+  border-top: 1px solid #ddd;
+}
+.mapboxgl-ctrl-group button.mapbox-gl-draw_ctrl-draw-btn.active,
+.mapboxgl-ctrl-group button.mapbox-gl-draw_ctrl-draw-btn.active:hover {
+  background-color: hsl(var(--primary) / 0.15);
+}
 .mapboxgl-popup-content {
   border-radius: var(--radius);
   padding: 0;

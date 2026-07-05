@@ -55,7 +55,7 @@ export default function NewAreaPage() {
               <PolygonDraw onChange={setRing} className="h-[480px] w-full" />
             </Card>
             <p className="mt-2 text-xs text-muted-foreground">
-              Use the polygon tool (top-left of the map) to sketch your area,
+              Use the polygon tool (top-right of the map) to sketch your area,
               then double-click to finish. You can edit vertices anytime.
             </p>
           </div>
